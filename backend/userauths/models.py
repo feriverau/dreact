@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from shortuuid.django_fields import ShortUUIDField
+from django.db.models.signals import post_save
 
 # Create your models here.
 
@@ -25,7 +26,7 @@ class User(AbstractUser):
         super(User,self).save(*args,**kwargs)
 
 class Profile(models.Model):
-    user = models.ForeignKey(User,on_delete=models.CASCADE)
+    user = models.OneToOneField(User,on_delete=models.CASCADE)
     image = models.FileField(upload_to="image",default="default/default-user.jpg",null=True,blank=True)
     full_name = models.CharField(max_length=100,null=True,blank=True)
     about = models.TextField(null=True,blank=True)
@@ -50,5 +51,13 @@ class Profile(models.Model):
 
             super(Profile,self).save(*args,**kwargs)
 
-             
+def create_user_profile(sender,instance,created,**kwargs):
+    if created:
+        Profile.objects.create(user=instance)
+
+def save_user_profile(sender,instance,created,**kwargs):
+    instance.profile.save()
+
+post_save.connect(create_user_profile,sender=User)
+post_save.connect(save_user_profile,sender=User)             
 
