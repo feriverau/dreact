@@ -3,5 +3,6 @@ from userauths import views as userauths_views
 from store import views as store_views
 
 urlpatterns = [
-    path('user/token/',userauths_views.MyTokenObtainPairSerializer.as_view())
+    path('user/token/',userauths_views.MyTokenObtainPairSerializer.as_view()),
+    path('user/register/',userauths_views.RegisterView.as_view())
 ]
