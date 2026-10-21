@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     #Third Party Apps
     'rest_framework',
     'rest_framework_simplejwt.token_blacklist',
+    'drf_spectacular',
 ]
 
 MIDDLEWARE = [
@@ -177,6 +178,19 @@ SIMPLE_JWT = {
     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
 }
 
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'DReact Backend APIs',
+    'DESCRIPTION': 'This is the documentation for the backend API',
+    'VERSION': 'v1',
+    'TOS': 'http://mywbsite.com/policies/',
+    'CONTACT': {'email': 'guarever@gmail.com'},
+    'LICENSE': {'name': 'DReact License'},
+    'SERVE_INCLUDE_SCHEMA': False,
+}
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
