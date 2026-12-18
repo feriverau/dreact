@@ -1,6 +1,6 @@
 import { useAuthStore } from "../store/auth";
 import axios from "./axios";
-import jwt_decode from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import Cookies from "js-cookie";
 
 export const login = async (email, password) => {
@@ -103,7 +103,7 @@ export const setAuthUser = (access_token, refresh_token) => {
   });
 
   // Decoding access token to get user information
-  const user = jwt_decode(access_token) ?? null;
+  const user = jwtDecode(access_token) ?? null;
 
   // If user information is present, update user state; otherwise, set loading state to false
   if (user) {
@@ -128,7 +128,7 @@ export const getRefreshToken = async () => {
 export const isAccessTokenExpired = (accessToken) => {
   try {
     // Decoding the access token and checking if it has expired
-    const decodedToken = jwt_decode(accessToken);
+    const decodedToken = jwtDecode(accessToken);
     return decodedToken.exp < Date.now() / 1000;
   } catch (error) {
     // Returning true if the token is invalid or expired
