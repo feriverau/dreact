@@ -4,101 +4,100 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuthStore } from "../../store/auth";
 
 function Register() {
-  const [fullname, setFullname] = useState('');
-  const [email, setEmail] = useState('');
-  const [mobile, setMobile] = useState('');
-  const [password, setPassword] = useState('');
-  const [password2, setPassword2] = useState('');
-  
+  const [fullname, setFullname] = useState("");
+  const [email, setEmail] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [password, setPassword] = useState("");
+  const [password2, setPassword2] = useState("");
+
   const [isLoading, setIsLoading] = useState(false);
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const navigate = useNavigate();
 
   useEffect(() => {
-      if (isLoggedIn()) {
-          navigate('/');
-      }
+    if (isLoggedIn()) {
+      navigate("/");
+    }
   }, []);
 
   const resetForm = () => {
-      setFullname('');
-      setEmail('');
-      setMobile('');
-      setPassword('');
-      setPassword2('');
+    setFullname("");
+    setEmail("");
+    setMobile("");
+    setPassword("");
+    setPassword2("");
   };
 
   const handleSubmit = async (e) => {
-      e.preventDefault();
-      setIsLoading(true);
+    e.preventDefault();
+    setIsLoading(true);
 
-      const { error } = await register(fullname, email, mobile, password, password2);
-      if (error) {
-          alert(JSON.stringify(error));
-      } else {
-          navigate('/');
-          resetForm();
-      }
+    const { error } = await register(
+      fullname,
+      email,
+      mobile,
+      password,
+      password2,
+    );
+    if (error) {
+      alert(JSON.stringify(error));
+    } else {
+      navigate("/");
+      resetForm();
+    }
 
-      setIsLoading(false);
+    setIsLoading(false);
   };
   return (
     <>
       <div>Register</div>
       <form onSubmit={handleSubmit}>
-        <input 
-          type="text" 
-          placeholder="Full Name" 
-          name="" 
-          id="" 
+        <input
+          type="text"
+          placeholder="Full Name"
+          value={fullname}
           onChange={(e) => setFullname(e.target.value)}
         />
         <br />
         <br />
 
-        <input 
-          type="email" 
-          placeholder="Email" 
-          name="" 
-          id="" 
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
         <br />
         <br />
 
-        <input 
-          type="number" 
-          placeholder="Mobile Number" 
-          name="" 
-          id="" 
+        <input
+          type="number"
+          placeholder="Mobile Number"
+          value={mobile}
           onChange={(e) => setMobile(e.target.value)}
         />
         <br />
         <br />
 
-        <input 
-          type="password" 
-          placeholder="Password" 
-          name="" 
-          id=""
-          onChange={(e) => setPassword(e.target.value)} 
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
         />
         <br />
         <br />
 
-        <input 
-          type="password" 
-          placeholder="Confirm Password" 
-          name="" 
-          id="" 
+        <input
+          type="password"
+          placeholder="Confirm Password"
+          value={password2}
           onChange={(e) => setPassword2(e.target.value)}
         />
         <br />
         <br />
         <br />
         <button type="submit">Register</button>
-
-        
       </form>
     </>
   );
