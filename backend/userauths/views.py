@@ -3,30 +3,38 @@ from django.shortcuts import render
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.response import Response
 from rest_framework import generics, status
-from rest_framework.permissions import IsAuthenticated,AllowAny
+from rest_framework.permissions import IsAuthenticated, AllowAny
 
-from userauths.models import User,Profile
-from userauths.serializer import MyTokenObtainPairSerializer,RegisterSerializer, UserSerializer
+from userauths.models import User, Profile
+from userauths.serializer import (
+    MyTokenObtainPairSerializer,
+    RegisterSerializer,
+    UserSerializer,
+)
 
 import random
 import shortuuid
 # Create your views here.
 
+
 class MyTokenObtainPairSerializer(TokenObtainPairView):
     serializer_class = MyTokenObtainPairSerializer
+
 
 class RegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
     permission_classes = (AllowAny,)
     serializer_class = RegisterSerializer
 
+
 def generate_otp():
     uuid_key = shortuuid.uuid()
     unique_key = uuid_key[:6]
     return unique_key
 
+
 class PasswordResetEmailVerify(generics.RetrieveAPIView):
-    permission_classes = (AllowAny, )
+    permission_classes = (AllowAny,)
     serializer_class = UserSerializer
 
     def get_object(self):
@@ -45,22 +53,17 @@ class PasswordResetEmailVerify(generics.RetrieveAPIView):
             print("link ======", link)
         return user
 
+
 class PasswordChangeView(generics.CreateAPIView):
     permission_classes = (AllowAny,)
     serializer_class = UserSerializer
-    
+
     def create(self, request, *args, **kwargs):
         payload = request.data
-        
-        otp = payload['otp']
-        uidb64 = payload['uidb64']
-        reset_token = payload['reset_token']
-        password = payload['password']
 
-        print("otp ======", otp)
-        print("uidb64 ======", uidb64)
-        print("reset_token ======", reset_token)
-        print("password ======", password)
+        otp = payload["otp"]
+        uidb64 = payload["uidb64"]
+        password = payload["password"]
 
         user = User.objects.get(id=uidb64, otp=otp)
         if user:
@@ -69,7 +72,12 @@ class PasswordChangeView(generics.CreateAPIView):
             user.reset_token = ""
             user.save()
 
-            
-            return Response( {"message": "Password Changed Successfully"}, status=status.HTTP_201_CREATED)
+            return Response(
+                {"message": "Password Changed Successfully"},
+                status=status.HTTP_201_CREATED,
+            )
         else:
-            return Response( {"message": "An Error Occured"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+            return Response(
+                {"message": "An Error Occured"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
