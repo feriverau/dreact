@@ -16,8 +16,14 @@ function Dashboard() {
       ) : (
         <div>
           <h1>Home Page</h1>
-          <Link to="/register">Register</Link>
-          <Link to="/login">Login</Link>
+          <div className="d-flex">
+            <Link className="btn btn-primary" to="/register">
+              Register
+            </Link>
+            <Link className="btn btn-primary ms-4" to="/login">
+              Login
+            </Link>
+          </div>
         </div>
       )}
     </>
