@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import apiInstance from "../../utils/axios";
 
 function CreatePassword() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
   const [searchParam] = useSearchParams();
@@ -13,6 +14,7 @@ function CreatePassword() {
 
   const handlePasswordSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
 
     if (password !== confirmPassword) {
       alert("Password does not match.");
@@ -34,29 +36,83 @@ function CreatePassword() {
         alert("An error ocurred in the process.");
       }
     }
+    setIsLoading(false);
   };
 
   return (
-    <div>
-      <h1>Create New Password</h1>
-      <form onSubmit={handlePasswordSubmit}>
-        <input
-          type="password"
-          placeholder="Enter new password"
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <br />
-        <br />
-        <input
-          type="password"
-          placeholder="Confirm new password"
-          onChange={(e) => setConfirmPassword(e.target.value)}
-        />
-        <br />
-        <br />
-        <button type="submit">Save new password</button>
-      </form>
-    </div>
+    <main className="" style={{ marginBottom: 100, marginTop: 50 }}>
+      <div className="container">
+        {/* Section: Login form */}
+        <section className="">
+          <div className="row d-flex justify-content-center">
+            <div className="col-xl-5 col-md-8">
+              <div className="card rounded-5">
+                <div className="card-body p-4">
+                  <h3 className="text-center">Create New Password</h3>
+                  <br />
+
+                  <div className="tab-content">
+                    <div
+                      className="tab-pane fade show active"
+                      id="pills-login"
+                      role="tabpanel"
+                      aria-labelledby="tab-login"
+                    >
+                      <form onSubmit={handlePasswordSubmit}>
+                        {/* Email input */}
+                        <div className="form-outline mb-4">
+                          <label className="form-label" htmlFor="loginName">
+                            Enter New Password
+                          </label>
+                          <input
+                            type="password"
+                            required
+                            name="password"
+                            value={password}
+                            className="form-control"
+                            onChange={(e) => setPassword(e.target.value)}
+                          />
+                        </div>
+
+                        <div className="form-outline mb-4">
+                          <label className="form-label" htmlFor="loginName">
+                            Confirm New Password
+                          </label>
+                          <input
+                            type="password"
+                            required
+                            name="confirmPassword"
+                            value={confirmPassword}
+                            className="form-control"
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                          />
+                        </div>
+                        {isLoading === true ? (
+                          <button
+                            disabled
+                            type="button"
+                            className="btn btn-primary btn-rounded w-100 mb-4"
+                          >
+                            Processing...
+                          </button>
+                        ) : (
+                          <button
+                            type="submit"
+                            className="btn btn-primary btn-rounded w-100 mb-4"
+                          >
+                            Save Password <i className="fas fa-check-circle" />
+                          </button>
+                        )}
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
 
